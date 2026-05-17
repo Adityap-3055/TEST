@@ -1,0 +1,5 @@
+C:\Users\B15962\ProgPractice\gatewayfilter\gateway\src\main\java\com\demo\gateway\config\GatewayConfig.java
+C:\Users\B15962\ProgPractice\gatewayfilter\gateway\src\main\java\com\demo\gateway\filters\LoggingGlobalFilter.java
+C:\Users\B15962\ProgPractice\gatewayfilter\gateway\src\main\java\com\demo\gateway\filters\RequestManipulationFilterFactory.java
+C:\Users\B15962\ProgPractice\gatewayfilter\gateway\src\main\java\com\demo\gateway\filters\ResponseManipulationFilterFactory.java
+C:\Users\B15962\ProgPractice\gatewayfilter\gateway\src\main\java\com\demo\gateway\GatewayApplication.java

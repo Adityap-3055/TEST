@@ -1,0 +1,3 @@
+com\example\democlient\service\DiscoveryConsumerService.class
+com\example\democlient\DemoClientApplication.class
+com\example\democlient\controller\ConsumerController.class

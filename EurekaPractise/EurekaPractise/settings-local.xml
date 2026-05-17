@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+  <!--
+    Use this settings file with: mvn -s settings-local.xml <goal>
+    This bypasses the corporate Nexus mirror and pulls directly from Maven Central.
+    Use only when not connected to the ABN AMRO VPN / corporate network.
+  -->
+  <localRepository>${user.home}/.m2/repository</localRepository>
+</settings>
+

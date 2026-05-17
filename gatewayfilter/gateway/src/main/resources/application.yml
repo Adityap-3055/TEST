@@ -1,0 +1,90 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    gateway:
+      # ---------------------------------------------------------------
+      # ROUTES defined via YAML  (declarative approach)
+      # ---------------------------------------------------------------
+      routes:
+
+        # ── Route 1: PATH REWRITE ──────────────────────────────────────
+        # Incoming:  GET http://localhost:8080/service/hello
+        # Forwarded: GET http://localhost:8081/api/hello
+        # Filter used: RewritePath strips the /service prefix.
+        - id: rewrite-route
+          uri: http://localhost:8081
+          predicates:
+            - Path=/service/**
+          filters:
+            - RewritePath=/service/(?<segment>.*), /api/${segment}
+            - AddRequestHeader=X-Rewrite-Applied, true
+
+        # ── Route 2: ADD REQUEST HEADER + ADD RESPONSE HEADER ─────────
+        # Incoming:  GET http://localhost:8080/headers/**
+        # Demonstrates injecting headers in both directions.
+        - id: add-header-route
+          uri: http://localhost:8081
+          predicates:
+            - Path=/headers/**
+          filters:
+            - RewritePath=/headers/(?<segment>.*), /api/${segment}
+            - AddRequestHeader=X-Custom-Request-Header, HelloFromGateway
+            - AddRequestHeader=X-Gateway-Version, 1.0
+            - AddResponseHeader=X-Custom-Response-Header, ProcessedByGateway
+            - AddResponseHeader=X-Response-Timestamp, "{datetime}"
+
+        # ── Route 3: ADD QUERY PARAMETER ──────────────────────────────
+        # Incoming:  GET http://localhost:8080/query/hello
+        # Gateway appends ?source=gateway before forwarding.
+        - id: query-param-route
+          uri: http://localhost:8081
+          predicates:
+            - Path=/query/**
+          filters:
+            - RewritePath=/query/(?<segment>.*), /api/${segment}
+            - AddRequestParameter=source, gateway
+            - AddRequestParameter=version, v3
+
+        # ── Route 4: SET PATH (absolute replacement) ──────────────────
+        # Incoming:  GET http://localhost:8080/fixed
+        # Always forwarded to /api/hello regardless of suffix.
+        - id: set-path-route
+          uri: http://localhost:8081
+          predicates:
+            - Path=/fixed
+          filters:
+            - SetPath=/api/hello
+
+        # ── Route 5: REMOVE REQUEST HEADER + SET REQUEST HEADER ───────
+        # Incoming:  POST http://localhost:8080/echo/**
+        # Shows removing a sensitive header and overwriting another.
+        - id: echo-route
+          uri: http://localhost:8081
+          predicates:
+            - Path=/echo/**
+          filters:
+            - RewritePath=/echo/(?<segment>.*), /api/${segment}
+            - RemoveRequestHeader=Cookie
+            - SetRequestHeader=X-Forwarded-Client, api-gateway
+            - AddResponseHeader=X-Echo-Processed, true
+
+# Expose gateway actuator endpoints for inspection
+management:
+  endpoints:
+    web:
+      exposure:
+        include: gateway,health
+  endpoint:
+    gateway:
+      enabled: true
+
+logging:
+  level:
+    com.demo.gateway: DEBUG
+    org.springframework.cloud.gateway: INFO
+

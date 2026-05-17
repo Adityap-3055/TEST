@@ -1,0 +1,12 @@
+com\example\consumer\api\OrderResponse.class
+com\example\consumer\config\CatalogFeignConfiguration.class
+com\example\consumer\exception\DownstreamServiceException.class
+com\example\consumer\service\OrderFacade.class
+com\example\consumer\config\CatalogErrorDecoder.class
+com\example\consumer\client\CatalogClientFallbackFactory.class
+com\example\consumer\api\ErrorResponse.class
+com\example\consumer\api\OrderController.class
+com\example\consumer\ConsumerApplication.class
+com\example\consumer\api\GlobalExceptionHandler.class
+com\example\consumer\client\CatalogItemResponse.class
+com\example\consumer\client\CatalogClient.class

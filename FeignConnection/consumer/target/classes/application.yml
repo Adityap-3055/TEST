@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: consumer-service
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true
+
+server:
+  port: 8080
+
+catalog:
+  service:
+    url: http://localhost:8081
+
+logging:
+  level:
+    com.example.consumer.client: DEBUG
+
+resilience4j:
+  circuitbreaker:
+    configs:
+      default:
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+

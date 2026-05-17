@@ -1,0 +1,3 @@
+com\example\provider\ProviderApplication.class
+com\example\provider\api\CatalogController.class
+com\example\provider\api\CatalogItemResponse.class

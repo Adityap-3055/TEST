@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: provider-service
+
+server:
+  port: 8082
+

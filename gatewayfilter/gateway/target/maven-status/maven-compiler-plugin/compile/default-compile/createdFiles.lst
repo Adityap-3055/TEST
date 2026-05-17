@@ -1,0 +1,7 @@
+com\demo\gateway\filters\RequestManipulationFilterFactory$Config.class
+com\demo\gateway\filters\ResponseManipulationFilterFactory$Config.class
+com\demo\gateway\config\GatewayConfig.class
+com\demo\gateway\filters\ResponseManipulationFilterFactory.class
+com\demo\gateway\filters\LoggingGlobalFilter.class
+com\demo\gateway\filters\RequestManipulationFilterFactory.class
+com\demo\gateway\GatewayApplication.class
